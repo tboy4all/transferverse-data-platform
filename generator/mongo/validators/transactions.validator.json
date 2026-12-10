@@ -1,0 +1,45 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "_id", "reference", "user_id", "wallet_id",
+      "category", "txn_type", "direction",
+      "amount_kobo", "fee_kobo", "levy_kobo", "commission_kobo", "currency",
+      "status", "counterparty", "channel", "status_history",
+      "created_at", "updated_at"
+    ],
+    "properties": {
+      "_id":             { "bsonType": "string", "description": "transaction UUID (= transaction_id)" },
+      "reference":       { "bsonType": "string", "description": "human/bank reference, unique" },
+      "user_id":         { "bsonType": "string", "description": "INITIATOR users.id (Postgres)" },
+      "wallet_id":       { "bsonType": "string", "description": "initiator wallets.id (Postgres)" },
+      "category":        { "enum": ["transfer", "bills", "lifestyle"] },
+      "txn_type":        { "bsonType": "string" },
+      "subtype":         { "bsonType": ["string", "null"], "description": "e.g. MTN, WAEC, DSTV" },
+      "direction":       { "enum": ["debit", "credit"] },
+      "amount_kobo":     { "bsonType": "long", "minimum": 1, "description": "amount in kobo, Int64" },
+      "fee_kobo":        { "bsonType": "long", "minimum": 0, "description": "fee by pricing rules at creation; revenue only if success" },
+      "levy_kobo":       { "bsonType": "long", "minimum": 0, "description": "government levy, pass-through, NOT revenue" },
+      "commission_kobo": { "bsonType": "long", "minimum": 0, "description": "biller commission earned" },
+      "currency":        { "bsonType": "string", "minLength": 3, "maxLength": 3 },
+      "status":          { "bsonType": "string", "description": "NOT an enum on purpose" },
+      "failure_reason":  { "bsonType": ["string", "null"] },
+      "counterparty": {
+        "bsonType": "object",
+        "required": ["type"],
+        "properties": { "type": { "enum": ["external_bank", "internal", "biller"] } }
+      },
+      "channel":         { "enum": ["android", "ios", "web"] },
+      "status_history": {
+        "bsonType": "array",
+        "items": {
+          "bsonType": "object",
+          "required": ["status", "at"],
+          "properties": { "status": { "bsonType": "string" }, "at": { "bsonType": "date" } }
+        }
+      },
+      "created_at":      { "bsonType": "date" },
+      "updated_at":      { "bsonType": "date", "description": "extractor WATERMARK" }
+    }
+  }
+}

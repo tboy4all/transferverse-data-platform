@@ -1,0 +1,80 @@
+[
+  {
+    "_id": "e1111111-1111-4111-8111-111111111111",
+    "user_id": null,
+    "session_id": "5f1c2a10-0001-4a00-8000-000000000001",
+    "event_type": "app_opened",
+    "platform": "android",
+    "app_version": "1.4.2",
+    "client_ts": { "$date": "2026-11-01T21:44:10Z" },
+    "received_at": { "$date": "2026-11-01T21:44:11Z" },
+    "properties": {}
+  },
+  {
+    "_id": "e2222222-2222-4222-8222-222222222222",
+    "user_id": "a1111111-1111-4111-8111-111111111111",
+    "session_id": "5f1c2a10-0001-4a00-8000-000000000001",
+    "event_type": "login_succeeded",
+    "platform": "android",
+    "app_version": "1.4.2",
+    "client_ts": { "$date": "2026-11-01T21:44:20Z" },
+    "received_at": { "$date": "2026-11-01T21:44:21Z" },
+    "properties": { "method": "pin" }
+  },
+  {
+    "_id": "e3333333-3333-4333-8333-333333333333",
+    "user_id": "a1111111-1111-4111-8111-111111111111",
+    "session_id": "5f1c2a10-0001-4a00-8000-000000000001",
+    "event_type": "transaction_started",
+    "platform": "android",
+    "app_version": "1.4.2",
+    "client_ts": { "$date": "2026-11-01T21:44:40Z" },
+    "received_at": { "$date": "2026-11-01T21:44:41Z" },
+    "properties": { "txn_type": "intra" }
+  },
+  {
+    "_id": "e4444444-4444-4444-8444-444444444444",
+    "user_id": "a1111111-1111-4111-8111-111111111111",
+    "session_id": "5f1c2a10-0001-4a00-8000-000000000001",
+    "event_type": "transaction_confirmed",
+    "platform": "android",
+    "app_version": "1.4.2",
+    "client_ts": { "$date": "2026-11-01T21:45:04Z" },
+    "received_at": { "$date": "2026-11-01T21:45:05Z" },
+    "properties": { "txn_type": "intra", "transaction_id": "d2222222-2222-4222-8222-222222222222" }
+  },
+  {
+    "_id": "e5555555-5555-4555-8555-555555555555",
+    "user_id": "a1111111-1111-4111-8111-111111111111",
+    "session_id": "5f1c2a10-0001-4a00-8000-000000000001",
+    "event_type": "transaction_completed",
+    "platform": "android",
+    "app_version": "1.4.2",
+    "client_ts": { "$date": "2026-11-01T21:45:06Z" },
+    "received_at": { "$date": "2026-11-01T21:45:07Z" },
+    "properties": { "txn_type": "intra", "transaction_id": "d2222222-2222-4222-8222-222222222222" }
+  },
+  {
+    "_id": "e6666666-6666-4666-8666-666666666666",
+    "user_id": "a3333333-3333-4333-8333-333333333333",
+    "session_id": "5f1c2a10-0002-4a00-8000-000000000002",
+    "event_type": "transaction_started",
+    "platform": "ios",
+    "app_version": "1.4.1",
+    "client_ts": { "$date": "2026-11-05T09:00:00Z" },
+    "received_at": { "$date": "2026-11-05T14:00:12Z" },
+    "properties": { "txn_type": "airtime", "note": "LATE ARRIVAL: phone was offline ~5h (planted messiness #9)" }
+  },
+  {
+    "_id": "e7777777-7777-4777-8777-777777777777",
+    "user_id": "a2222222-2222-4222-8222-222222222222",
+    "session_id": "5f1c2a10-0003-4a00-8000-000000000003",
+    "event_type": "kyc_started",
+    "platform": "android",
+    "app_version": "1.5.0",
+    "client_ts": { "$date": "2026-11-06T09:58:00Z" },
+    "received_at": { "$date": "2026-11-06T09:58:01Z" },
+    "network_type": "4g",
+    "properties": { "target_tier": 2 }
+  }
+]

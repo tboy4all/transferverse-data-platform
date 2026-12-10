@@ -1,0 +1,20 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "_id", "session_id", "event_type", "platform", "app_version",
+      "client_ts", "received_at", "properties"
+    ],
+    "properties": {
+      "_id":         { "bsonType": "string", "description": "event UUID (= event_id)" },
+      "user_id":     { "bsonType": ["string", "null"], "description": "null before login" },
+      "session_id":  { "bsonType": "string" },
+      "event_type":  { "bsonType": "string", "description": "object_action, from the event catalog" },
+      "platform":    { "enum": ["android", "ios", "web"] },
+      "app_version": { "bsonType": "string" },
+      "client_ts":   { "bsonType": "date", "description": "PHONE clock: when it happened (can be wrong/late)" },
+      "received_at": { "bsonType": "date", "description": "SERVER clock: extractor WATERMARK" },
+      "properties":  { "bsonType": "object" }
+    }
+  }
+}

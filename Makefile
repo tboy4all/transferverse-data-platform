@@ -1,4 +1,4 @@
-.PHONY: help setup up down logs ps smoke lint test
+.PHONY: help setup up down logs ps smoke lint test mongo-setup
 
 help:            ## show available commands
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-10s %s\n", $$1, $$2}'
@@ -28,5 +28,10 @@ ps:              ## show running containers
 
 smoke:           ## check the lake works through the S3 API
 	uv run python scripts/smoke_test_lake.py
+
+# ---------- Sources ----------
+mongo-setup:     ## create Mongo collections + validators + indexes (mongosh via Docker, safe to re-run)
+	docker run --rm --env-file .env -v "$(CURDIR)":/work -w /work mongo:8.0 \
+		sh -c 'mongosh "$$MONGO_URI" --quiet generator/mongo/setup_collections.js'
 
 # Later steps add: seed / live (generator), extract, dbt-build, dbt-test, tf-plan
