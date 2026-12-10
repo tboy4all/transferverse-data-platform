@@ -1,0 +1,19 @@
+[project]
+name = "transferverse-data-platform"
+version = "0.1.0"
+description = "TransferVerse analytics platform: data generator + EL extractor (sources -> bronze)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "boto3>=1.34",
+    "python-dotenv>=1.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

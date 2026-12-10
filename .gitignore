@@ -1,0 +1,38 @@
+# ---- Secrets: NEVER commit ----
+.env
+*.env
+!.env.example
+*.pem
+*.key
+*.tfvars
+!*.tfvars.example
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# ---- dbt ----
+dbt/transferverse/target/
+dbt/transferverse/dbt_packages/
+dbt/transferverse/logs/
+*.duckdb
+*.duckdb.wal
+
+# ---- Terraform ----
+# (.terraform.lock.hcl IS committed on purpose: it pins provider versions)
+**/.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+
+# ---- Airflow ----
+airflow/logs/
+
+# ---- Local data / OS ----
+data/
+.DS_Store

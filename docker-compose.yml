@@ -1,0 +1,25 @@
+# TransferVerse local data platform.
+# Step 1: only the lake. Airflow, Metabase and the metadata Postgres are added in later steps.
+# Compose automatically reads ./.env and substitutes the ${VARIABLES} below.
+name: transferverse
+
+services:
+  lake:
+    # S3-compatible object storage — the local stand-in for Amazon S3.
+    # The bronze layer (raw envelope Parquet files) lives here.
+    # NOTE: once it works on your machine, pin a specific version tag instead of :latest
+    # (lesson learned from MinIO's images disappearing from Docker Hub).
+    image: chrislusf/seaweedfs:4.57
+    container_name: tv-lake
+    ports:
+      - '8333:8333' # S3 API endpoint -> http://localhost:8333
+    environment:
+      AWS_ACCESS_KEY_ID: ${LAKE_ACCESS_KEY}
+      AWS_SECRET_ACCESS_KEY: ${LAKE_SECRET_KEY}
+      S3_BUCKET: ${LAKE_BUCKET} # bucket is created automatically on startup
+    volumes:
+      - lake-data:/data # named volume: data survives `docker compose down`
+    restart: unless-stopped
+
+volumes:
+  lake-data:
