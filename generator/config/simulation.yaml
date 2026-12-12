@@ -1,0 +1,106 @@
+# =====================================================================
+# TransferVerse simulation settings.
+# Change the numbers here, not the Python code.
+# Same seed + same settings => exactly the same data every run.
+# =====================================================================
+
+seed: 20261012
+start_date: "2026-10-12"   # day 1 (a WAT business day)
+days: 60                   # 2026-10-12 .. 2026-12-10
+
+volume:
+  launch:    { days: 21, start_tx: 20, end_tx: 100 }   # "under 100 a day"
+  viral:     { days: 10, end_tx: 3000 }                # S-curve to the plateau (1:100 scale of reality)
+  noise: 0.08                                          # +/- 8% day-to-day randomness
+  weekday_factor: [1.0, 1.0, 1.0, 1.05, 1.15, 0.9, 0.75]   # Mon..Sun
+  payday_days: [25, 26, 27, 28, 29, 30, 31, 1]
+  payday_factor: 1.15
+  new_users_per_tx: 0.2          # ~20k users for ~100k transactions
+  min_new_users_per_day: 5
+  session_reuse_rate: 0.4        # share of transactions in an already-open session (no app_opened/login)
+  abandon_rate: 0.08             # sessions that start a transaction but never confirm (funnel drop-off)
+  # Activity by hour of day, in WAT (index 0 = 00:00-00:59 WAT = 23:00-23:59 UTC previous day!)
+  hour_weights_wat: [2, 1, 1, 1, 1, 2, 4, 7, 9, 9, 8, 8, 9, 9, 8, 8, 8, 9, 10, 10, 9, 7, 5, 3]
+
+users:
+  test_account_rate: 0.005       # QA accounts (messiness #8)
+  email_rate: 0.7                # phone-first app: email is optional
+  activity_sigma: 1.0            # a few power users, many light users
+  first_funding_rate: 0.85       # new users who fund their wallet on signup day
+  signup_dropout_rate: 0.25      # people who start signup and never finish (funnel)
+  signup_channel_weights: { android: 70, ios: 20, web: 10 }
+  state_weights:
+    Lagos: 35
+    FCT: 12
+    Rivers: 7
+    Oyo: 6
+    Kano: 6
+    Ogun: 5
+    Kaduna: 4
+    Enugu: 4
+    Anambra: 4
+    Delta: 4
+    Edo: 4
+    Kwara: 3
+    Plateau: 3
+    Akwa Ibom: 3
+
+kyc:
+  tier2_submit_rate: 0.45
+  tier2_submit_after_days: [0, 20]
+  tier3_submit_rate: 0.25        # of users approved for tier 2
+  tier3_submit_after_days: [3, 30]
+  rejection_rate: 0.15
+  review_minutes: [5, 2880]      # 5 min .. 2 days
+  rejection_reasons: [bvn_mismatch, name_mismatch, blurry_document]
+
+# What users do. category/direction feed the Mongo document; pricing lives in fees.yaml.
+transaction_mix:
+  interbank:      { category: transfer,  weight: 22, amount_ngn: [500, 150000] }
+  intra:          { category: transfer,  weight: 12, amount_ngn: [200, 80000] }
+  withdrawal:     { category: transfer,  weight: 5,  amount_ngn: [1000, 100000] }
+  wallet_funding: { category: transfer,  weight: 16, amount_ngn: [1000, 100000], direction: credit }
+  airtime:        { category: bills,     weight: 15, amount_ngn: [100, 5000],    billers: { MTN: 50, AIRTEL: 25, GLO: 18, 9MOBILE: 7 } }
+  data:           { category: bills,     weight: 11, amount_ngn: [200, 10000],   billers: { MTN: 50, AIRTEL: 25, GLO: 18, 9MOBILE: 7 } }
+  electricity:    { category: bills,     weight: 6,  amount_ngn: [1000, 30000],  billers: { IKEDC: 30, EKEDC: 25, AEDC: 20, PHED: 15, IBEDC: 10 } }
+  tv:             { category: bills,     weight: 4,  amount_ngn: [2000, 25000],  billers: { DSTV: 45, GOTV: 40, STARTIMES: 15 } }
+  betting:        { category: bills,     weight: 5,  amount_ngn: [100, 20000],   billers: { BET9JA: 40, SPORTYBET: 45, NAIRABET: 15 } }
+  water:          { category: bills,     weight: 1,  amount_ngn: [1000, 10000],  billers: { LSWC: 100 } }
+  education:      { category: bills,     weight: 1,  amount_ngn: [5000, 30000],  billers: { WAEC: 50, JAMB: 50 } }
+  gift_card:      { category: lifestyle, weight: 1,  amount_ngn: [5000, 100000], billers: { GIFTCARD_HUB: 100 } }
+  travel:         { category: lifestyle, weight: 1,  amount_ngn: [10000, 250000], billers: { TRAVEL_PARTNER: 100 } }
+
+outcomes:
+  topup_when_broke_rate: 0.75       # not enough money -> user funds the wallet instead
+  spend_what_you_have_rate: 0.15    # not enough money -> user sends what they have
+  limit_attempt_rate: 0.15          # above the KYC limit -> user tries anyway (fails: limit_exceeded)
+  user_failure_rates: { invalid_pin: 0.01, invalid_account: 0.004 }
+  system_failure_rate: 0.02
+  settlement_seconds: [1, 20]
+  late_settlement_rate: 0.03        # messiness #1: resolves 1 min .. 6 h later
+  late_settlement_minutes: [1, 360]
+  incidents:                        # outages -> visible spikes on the failure-rate chart
+    - { day: 38, start_hour_wat: 13, hours: 4, txn_types: [interbank, withdrawal], failure_rate: 0.45, reason: nibss_unavailable }
+    - { day: 52, start_hour_wat: 19, hours: 2, txn_types: [airtime, data], failure_rate: 0.6, reason: biller_unavailable }
+
+app_releases:
+  - { day: 1,  version: "1.0.0" }
+  - { day: 12, version: "1.1.0" }
+  - { day: 25, version: "1.3.0" }
+  - { day: 45, version: "1.5.0" }   # 1.5.0 starts sending network_type (schema drift)
+
+schema_drift:
+  field: network_type
+  from_version: "1.5.0"
+  values: { wifi: 35, "4g": 50, "3g": 15 }
+
+messiness:
+  status_casing_rate: 0.005                        # messiness #6
+  status_casing_variants: [SUCCESS, Successful, Success]
+  orphan_rate: 0.002                               # messiness #4: user_id not in Postgres
+  stuck_pending_rate: 0.005                        # messiness #2: never resolves
+  late_event_rate: 0.01                            # messiness #9: phone offline
+  late_event_hours: [1, 6]
+
+guardrails:
+  max_mongo_mb: 450                                # Atlas M0 = 512 MB. Stop before we hit it.

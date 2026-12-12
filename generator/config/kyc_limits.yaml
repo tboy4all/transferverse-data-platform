@@ -1,0 +1,9 @@
+# =====================================================================
+# KYC tier limits (NAIRA). null = no limit.
+# ⚠️ Based on the CBN three-tiered KYC framework. CBN revises these by circular:
+#    verify against the current circular before treating them as real.
+# =====================================================================
+tiers:
+  1: { single_tx_limit_ngn: 50000,   daily_limit_ngn: 50000,   max_balance_ngn: 300000 }   # phone + name + DOB
+  2: { single_tx_limit_ngn: 100000,  daily_limit_ngn: 200000,  max_balance_ngn: 500000 }   # + BVN
+  3: { single_tx_limit_ngn: 5000000, daily_limit_ngn: 5000000, max_balance_ngn: null }     # + NIN / full verification

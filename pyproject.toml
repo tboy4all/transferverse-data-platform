@@ -5,7 +5,11 @@ description = "TransferVerse analytics platform: data generator + EL extractor (
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "boto3>=1.34",
+    "psycopg[binary]>=3.3.10",
+    "pymongo>=4.20.3",
     "python-dotenv>=1.0",
+    "pyyaml>=6.0.4",
+    "tzdata>=2026.6",
 ]
 
 [dependency-groups]

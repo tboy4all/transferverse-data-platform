@@ -1,0 +1,39 @@
+# =====================================================================
+# TransferVerse pricing rules (all values in NAIRA; the code converts to kobo).
+#
+#   fee        -> charged to the customer, TransferVerse REVENUE (only if success)
+#   levy       -> government levy, PASS-THROUGH, NOT revenue
+#   commission -> paid to TransferVerse by the biller, REVENUE (only if success)
+#
+# Rule keys: flat_ngn, percent, cap_ngn, min_amount_ngn (applies only at/above this amount)
+# Percent is converted to integer basis points (1.5% -> 150) so money maths never uses floats.
+#
+# ⚠️ = simulation assumption. Nigerian transfer charges and the ₦50 levy have changed in
+#      recent reforms: verify current rules before calling these "real".
+# A type not listed here is free with no commission.
+# =====================================================================
+
+interbank:
+  fee:  { flat_ngn: 10 }
+  levy: { flat_ngn: 50, min_amount_ngn: 10000 }
+
+intra: {}               # TransferVerse -> TransferVerse: free
+
+withdrawal:             # ⚠️ to the user's own linked bank account
+  fee: { flat_ngn: 10 }
+
+wallet_funding: {}      # money in: free
+
+airtime:     { commission: { percent: 2.0 } }    # ⚠️
+data:        { commission: { percent: 2.5 } }    # ⚠️
+electricity: { commission: { percent: 1.0 } }    # ⚠️
+tv:          { commission: { percent: 1.5 } }    # ⚠️
+betting:     { commission: { percent: 1.0 } }    # ⚠️
+water:       { commission: { percent: 1.0 } }    # ⚠️
+education:   { commission: { flat_ngn: 50 } }    # ⚠️ WAEC / JAMB
+
+gift_card:
+  fee: { percent: 1.5, cap_ngn: 2000 }           # ⚠️
+
+travel:
+  fee: { flat_ngn: 500 }                         # ⚠️

@@ -1,4 +1,4 @@
-.PHONY: help setup up down logs ps smoke lint test mongo-setup
+.PHONY: help setup lint test up down logs ps smoke gen-setup seed live stats gen-reset
 
 help:            ## show available commands
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-10s %s\n", $$1, $$2}'
@@ -29,9 +29,18 @@ ps:              ## show running containers
 smoke:           ## check the lake works through the S3 API
 	uv run python scripts/smoke_test_lake.py
 
-# ---------- Sources ----------
-mongo-setup:     ## create Mongo collections + validators + indexes (mongosh via Docker, safe to re-run)
-	docker run --rm --env-file .env -v "$(CURDIR)":/work -w /work mongo:8.0 \
-		sh -c 'mongosh "$$MONGO_URI" --quiet generator/mongo/setup_collections.js'
+# ---------- Sources: data generator ----------
+gen-setup:       ## create Postgres schema + Mongo validators/indexes (safe to re-run)
+	uv run python -m generator.cli setup
 
-# Later steps add: seed / live (generator), extract, dbt-build, dbt-test, tf-plan
+seed:            ## backfill history (resumable). Quick test: make seed DAYS=3
+	uv run python -m generator.cli backfill $(if $(DAYS),--days $(DAYS),)
+
+live:            ## keep inserting + updating source data (Ctrl+C to stop)
+	uv run python -m generator.cli live
+
+stats:           ## row/document counts and Mongo size
+	uv run python -m generator.cli stats
+
+gen-reset:       ## DELETE all generated data (asks for confirmation)
+	uv run python -m generator.cli reset
